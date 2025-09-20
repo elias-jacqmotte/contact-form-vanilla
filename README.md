@@ -73,8 +73,8 @@ Total project duration: 3 hours and 30 minutes.
 
 ### Continued development
 
-I'm going to watch the video from [Kevin Powell](https://www.youtube.com/watch?v=jJgNgNNHqjk) regarding this challenge.  
-This to see what can be improved!
+This project has been altered to use the tips & tricks used from Kevin Powell.
+I have used [this tutorial](https://www.youtube.com/watch?v=jJgNgNNHqjk) to generate the code.
 
 
 

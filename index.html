@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
   <link rel="stylesheet" href="style.css">
 
-  <script src="index.js" defer></script>
+  <script src="form.js" defer></script>
 
   <title>Frontend Mentor | Contact form</title>
 
@@ -23,68 +23,78 @@
 
 <body>
 
-  <form action="" class="form">
-    <h1>Contact Us</h1>
+  <main class="contact">
+    <!-- This is the only thing on the page, and each page should have a main, therefore this is a main. -->
+    <h1>Contact us</h1>
 
-    <div>
-      <label for="first-name">First Name</label>
-      <input type="text" name="first-name" id="first-name" required>
-      <p class="error" hidden>This field is required</p>
-    </div>
-
-    <div>
-      <label for="last-name">Last Name</label>
-      <input type="text" name="last-name" id="last-name" required>
-      <p class="error" hidden>This field is required</p>
-    </div>
-
-    <div>
-      <label for="email">Email Address</label>
-      <input type="email" name="email" id="email" required>
-      <p class="error" hidden>This field is required</p>
-      <p class="error" hidden>Please enter a valid email address</p>
-    </div>
-
-    <div id="radio-form">
-      <label for="query-type">Query Type</label>
-      <div class="wrapper">
-      <div>
-        <input type="radio" name="query-type" id="type-general" required value="General Enquiry">
-        <label for="type-general" class="no-asterisk">General Enquiry<br></label>
+    <form novalidate> <!-- No action required since it won't be sent out. Otherwise it could be a POST action. -->
+      <!-- Novalidate is used since the browser also wants to validate the form. -->
+      <div class="form-group">
+        <label for="fname">First name</label>
+        <input type="text" id="fname" name="first_name" required>
+        <span class="error-message" aria-live="polite"></span>
+        <!-- The name is important when submitting the form. -->
       </div>
-      <div>
-        <input type="radio" name="query-type" id="type-support" required value="Support Request">
-        <label for="type-support" class="no-asterisk">Support Request<br></label>
+
+      <div class="form-group">
+        <label for="lname">Last name</label>
+        <input type="text" id="lname" name="last_name" required>
+        <span class="error-message" aria-live="polite"></span>
+        <!-- The name is important when submitting the form. -->
       </div>
+
+      <div class="form-group span-all">
+        <label for="email">Email</label>
+        <input type="email" id="email" data-error="Please enter a valid email address" name="email" required>
+        <span class="error-message" aria-live="polite"></span>
+        <!-- The name is important when submitting the form. -->
       </div>
-      <p class="error" hidden>Please select a query type</p>
-    </div>
 
-    <div>
-      <label for="message">Message</label>
-      <textarea name="message" id="message" cols="20" rows="10" required></textarea>
-      <p class="error" hidden>This field is required</p>
-    </div>
+      <!-- Radio buttons -->
+      <!-- The radio buttons have a label, that describes both of the options. -> Fieldset + legend -->
+      <fieldset class="span-all">
+        <legend>Query Type</legend>
 
-    <div id="checkbox-form">
-      <div>
-      <input type="checkbox" name="consent" id="consent" required>
-      <label for="consent">I consent to being contacted by the team</label>
+        <!-- Set the name of the radio inputs the same, such that only one can be selected at all times. -->
+        <!-- Radio buttons need the "value" attribute, to get information when the form is submitted. -->
+        <div class="form-group">
+          <input type="radio" id="general" name="query" value="General Enquiry" required>
+          <label for="general">General Enquiry</label>
+        </div>
+        
+        <div class="form-group">
+          <input type="radio" id="support" name="query" value="Support Request" required>
+          <label for="support">Support Request</label>
+        </div>
+        <span class="error-message" aria-live="polite"></span>
+
+      </fieldset>
+
+      <div class="form-group span-all">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required></textarea>
+        <span class="error-message" aria-live="polite"></span>
+        <!-- The name is important when submitting the form. -->
       </div>
-      <p class="error" hidden>To submit this form, please consent to being contacted</p>
-    </div>
 
-    <input type="submit" id="submit" value="Submit">
+      <!-- It is the same as the radio buttons. -->
+      <!-- The value returned is: consent = on. But this will be okay for this setup. -->
+      <div class="form-group span-all">
+        <input type="checkbox" name="consent" id="consent" data-error="To submit this form, please consent to being contacted" required>
+        <label for="consent">I consent to being contacted by the team.</label>
+        <span class="error-message" aria-live="polite"></span>
+      </div>
 
-  </form>
+      <!-- If the form has only one button, it is already considered as a submit. -->
+      <button class="span-all">Submit</button>
 
-  <div class="toast hidden">
-    <header>
-    <img src="assets/images/icon-success-check.svg" alt="success">
-    <p>Message Sent!</p>
-    </header>
-    <p>Thanks for completing the form. We'll be in touch soon!</p>
-  </div>
+    </form>
+
+    <!-- <label for="lname">Last name
+      <input type="text" id="lname" required>
+    </label> -> This could work limiting for other styling -->
+
+  </main>
 
   <footer class="attribution">
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.

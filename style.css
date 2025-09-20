@@ -1,77 +1,4 @@
 /* ---------------------------- */
-/*             RESET            */
-/* ---------------------------- */
-
-/* https://piccalil.li/blog/a-modern-css-reset/ */
-
-/* Box sizing */
-/* Pseudo elements are also included since it is not automatically selected. */
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-    /* Calculating widths & heights easier */
-}
-
-/* Reset margins */
-/* Can be used to battle "collapsing margins" */
-body,
-h1,
-h2,
-h3,
-h4,
-h5,
-p,
-figure,
-picture {
-    margin: 0;
-}
-
-
-/* Design requires no bold to be used. */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p {
-    font-weight: 400;
-}
-
-
-/* Make images easier to work with */
-img,
-picture {
-    max-width: 100%;
-    /* display: block; */
-    /* This element has been commented out, since the "hidden" attribute won't work when display block is enabled. */
-}
-
-/* Make forms elements easier to work with */
-input,
-button,
-textarea,
-select {
-    font: inherit;
-    /* Default: font properties are not inherited for these elements */
-}
-
-/* Remove animations for people who've turned them off */
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-}
-
-
-/* ---------------------------- */
 /*      CUSTOM PROPERTIES       */
 /* ---------------------------- */
 :root {
@@ -81,218 +8,191 @@ select {
     /* Allows for animating to height auto */
 
     /* Primary colors */
-    --clr-green-200: 148, 38%, 91%;
-    --clr-green-600: 169, 82%, 27%;
-    --clr-red: 0 66% 54%;
+    --pale-green: hsl(148, 38%, 91%);
+    --green: hsl(169, 82%, 27%);
+    --red: hsl(0, 66%, 54%);
+    --white: hsl(0, 0%, 100%);
+    --light-teal: hsl(186, 15%, 59%);
+    --dark-teal: hsl(187, 24%, 22%);
 
-    /* Neutral colors */
-    --clr-white: 0, 0%, 100%;
-    --clr-grey-500: 186, 15%, 59%;
-    --clr-grey-900: 187, 24%, 22%;
-    
-    --fs-p: 1rem;
-
-    --ff-Karla: "Karla", sans-serif;
-
-    /* Border radius */
-    --br-formelement: 0.5rem;
-
+    --ff-base: "Karla", sans-serif;
 }
 
+
 /* ---------------------------- */
-/*       UTILITY CLASSES        */
+/*             RESET            */
 /* ---------------------------- */
+@layer reset {
+
+    *,
+    ::before,
+    ::after {
+        box-sizing: border-box;
+    }
+
+    body {
+        accent-color: var(--green);
+        /* This will be inherited - This changes the colors, in the radio & checkbox */
+        font-size: 1rem;
+        font-family: var(--ff-base);
+        line-height: 1.6;
+        background-color: var(--pale-green);
+    }
+
+    h1,
+    h2,
+    p {
+        margin-block: 0;
+    }
+
+    input,
+    button,
+    textarea {
+        font: inherit;
+        /* All font properties are inherited! */
+    }
+}
 
 /* ---------------------------- */
 /*        PAGE SPECIFICS        */
 /* ---------------------------- */
-body {
-    background-color: hsl(var(--clr-green-200));
-    display: grid;
-    height: 100vh;
-    grid-template-rows: auto 1fr auto;
-    grid-template-areas: 
-    '.'
-    'content'
-    'footer'
-    ;
-
-    font-family: var(--ff-Karla);
-    font-size: var(--fs-p);
-
-    margin: 1rem;
-    position: relative;
+@layer layout {
+    .span-all {
+        grid-column: 1 / -1;
+        /* From first to last declared column */
+    }
 }
 
-.form {
-    grid-area: content;
-    background-color: hsl(var(--clr-white));
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-areas: 
-    'header'
-    'first-name'
-    'last-name'
-    'email'
-    'query'
-    'message'
-    'consent'
-    'submit'
-    ;
-    padding: 1rem;
-    width: 100%;
-    max-width: 50rem;
-    border-radius: 1rem;
+@layer form {
+    .contact {
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 1rem;
 
-    justify-self: center;
-    align-self: center;
-
-    h1 {
-        font-weight: bold;
-        grid-area: header;
-    };
-
-    div {
-        display: flex;
-        flex-direction: column;
-        padding: 0.5rem;
-
+        max-inline-size: 700px;
+        margin-inline: auto;
     }
 
-    input {
-        cursor: pointer;
-        border-radius: var(--br-formelement);
-        border: 1px solid hsl(var(--clr-grey-500));
-        padding: 0.54rem;
-        margin-top: 0.25rem;
-    }
+    form {
+        display: grid;
+        gap: 1rem;
 
-    input:focus,
-    input:active,
-    textarea:focus,
-    textarea:active {
-        outline: 2px solid hsl(var(--clr-green-600));
-    }
-
-    div label:not(.no-asterisk)::after {
-        content: "*";
-        color: hsl(var(--clr-green-600));
-        padding-left: 0.25rem;
-    }
-
-
-    div:has(input[type="radio"]) .wrapper div {
-        border: 1px solid hsl(var(--clr-grey-500));
-        display: flex;
-        flex-direction: row;
-        margin-block: 0.5rem;
-        gap: 0.5rem;
-        border-radius: var(--br-formelement);
-    }
-
-    div:has(input[type="checkbox"]) div {
-        flex-direction: row;
-
-        label {
-            padding-left: 1rem;
+        /* Nested media query */
+        @media (width > 560px) {
+            grid-template-columns: repeat(2, 1fr);
         }
+
     }
 
+    /* CSS is applied to the fieldset - not the legend. */
+    /* Subgrid does not work with fieldsets! Therefore inherit is used. But since the width of our fieldset is matching the grid, it can be inherited. */
+    fieldset {
+        padding: 0;
+        border: 0;
+        display: grid;
+        gap: inherit;
+        grid-template-columns: inherit;
+    }
+
+    /* 
+    Since we want to display exactly 3 lines of text we can use
+    the unit "lineheight" -> lh, but because of the general selector: "border-box", some height is being used by the padding.
+    To mitigate this, the box-sizing should be set to 'content-box'.
+    */
     textarea {
-        border: 1px solid hsl(var(--clr-grey-500));
-        border-radius: var(--br-formelement);
+        resize: block; /* Do not resize the inline axis - therefore the "block" is used. */
+        box-sizing: content-box;
+        height: 3lh;
     }
 
-    input[type="submit"] {
-        color: hsl(var(--clr-white));
-        background-color: hsl(var(--clr-green-600));
+    .form-group {
+        display: grid;
+        grid-auto-rows: min-content;
+        /* The inputs are made grid items - which will stretch to full. */
     }
-}
 
-footer {
-    grid-area: footer;
-    font-size: 0.8rem;
-    text-align: center;
-}
+    /* Explanation: 
+    If an element in a fieldset has the attribute of "required" select the legend -> applies the *
+    If an element in the 'form-group' has the attribute of "required" and is not of type radio, select the label -> applies the *
+    */
+    fieldset:has([required]) legend,
+    .form-group:has(:not([type='radio'])[required]) label {
 
-.toast {
-    position: absolute;
-    top: 0.5rem;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80%;
-    max-width: 40rem;
-
-    background-color: hsl(var(--clr-green-600));
-    border-radius: 1rem;
-    padding: 1rem;
-
-    display: flex;
-    flex-direction: column;
-    color: hsl(var(--clr-white));
-
-    header {
         display: flex;
-        flex-direction: row;
-        gap: 0.5rem;
-        font-weight: bolder;
-        padding-bottom: 0.5rem;
-    }
-}
+        gap: 1ch; /* One character wide: width of the character '0' */
 
-@media (width > 500px) {
-    .form {
-        grid-template-columns: 1fr 1fr;
-        grid-template-areas: 
-        'header header'
-        'first-name last-name'
-        'email email'
-        'query query'
-        'message message'
-        'consent consent'
-        'submit submit'
-        ;
-    }
-
-    div:has(#email) {
-        grid-area: email;
-    }
-
-    #radio-form {
-        grid-area: query;
-
-        .wrapper {
-            flex-direction: row;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .wrapper div {
-            width: 100%;
+        /* Generate the after pseudo element */
+        &::after {
+            content: '*';
+            color: var(--green);
         }
     }
 
-    div:has(textarea) {
-        grid-area: message;
+    /* Do not nest things that do not need to be nested. It could be that an input would not be under the .form-group class */
+    input,
+    textarea,
+    .form-group:has([type="radio"]) {
+        border: 1px solid var(--dark-teal);
+        border-radius: 6px;
+        padding: .75em 1.5em;
+        /* em is used, for when a change happens in the in the font-size, it will be adapted to that. */
+
+        &:focus-visible {
+            outline-color: var(--green);
+        }
     }
 
-    #checkbox-form {
-        grid-area: consent;
+    /* Selects the dot + checkmark width. */
+    [type="radio"], 
+    [type="checkbox"] {
+        width: 1rem;
     }
 
-    input[type="submit"] {
-        grid-area: submit;
+    /* "Has" selector can include multiple types as shown below. */
+    .form-group:has([type="radio"], [type="checkbox"]) {
+        display: flex;
+        gap: 1ch;
     }
-}
 
-.fault {
-    border: 1px solid hsl(var(--clr-red)) !important;
-}
+    .form-group:has([type="radio"]) {
+        position: relative;
 
-.error {
-    color: hsl(var(--clr-red));
-}
+        label::after {
+            content: '';
+            position: absolute;
+            inset: 0; /* This makes it grow - top left right bottom all to zero */
+        }
+    
+    }
 
-.hidden {
-    display: none !important;
+    .form-group:has([type="radio"]:checked) {
+        background-color: var(--pale-green);
+        border-color: var(--green);
+    }
+
+    button {
+        background: var(--green);
+        color: var(--white);
+        border: 0;
+        padding: .75em 1.5em;
+        border-radius: 6px;
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--dark-teal);
+        }
+    }
+
+    input:user-invalid {
+        border-color: var(--red);
+    }
+
+    .error-message {
+        color: var(--red);
+    }
+
+    /* When the information is "empty" it will not be shown on the page. */
+    .error-message:empty {
+        display: none;
+    }
 }
